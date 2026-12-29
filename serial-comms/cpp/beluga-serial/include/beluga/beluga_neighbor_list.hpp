@@ -63,14 +63,14 @@ class BelugaNeighbor {
     [[nodiscard]] uint16_t firstPath() const noexcept;
 
     // ---------------- DS-TWR timestamp getters ----------------
-    [[nodiscard]] uint32_t poll_tx_ts() const noexcept;
-    [[nodiscard]] uint32_t poll_rx_ts() const noexcept;
-    [[nodiscard]] uint32_t resp_tx_ts() const noexcept;
-    [[nodiscard]] uint32_t resp_rx_ts() const noexcept;
-    [[nodiscard]] uint32_t final_tx_ts() const noexcept;
-    [[nodiscard]] uint32_t final_rx_ts() const noexcept;
-    [[nodiscard]] uint32_t report_tx_ts() const noexcept;
-    [[nodiscard]] uint32_t report_rx_ts() const noexcept;
+    [[nodiscard]] uint64_t poll_tx_ts() const noexcept;
+    [[nodiscard]] uint64_t poll_rx_ts() const noexcept;
+    [[nodiscard]] uint64_t resp_tx_ts() const noexcept;
+    [[nodiscard]] uint64_t resp_rx_ts() const noexcept;
+    [[nodiscard]] uint64_t final_tx_ts() const noexcept;
+    [[nodiscard]] uint64_t final_rx_ts() const noexcept;
+    [[nodiscard]] uint64_t report_tx_ts() const noexcept;
+    [[nodiscard]] uint64_t report_rx_ts() const noexcept;
 
     [[nodiscard]] bool updated() const noexcept;
     void updated(bool update);
@@ -96,14 +96,14 @@ class BelugaNeighbor {
     uint16_t _firstPath;
 
     // ---------------- DS-TWR timestamps ----------------
-    uint32_t _poll_tx_ts;
-    uint32_t _poll_rx_ts;
-    uint32_t _resp_tx_ts;
-    uint32_t _resp_rx_ts;
-    uint32_t _final_tx_ts;
-    uint32_t _final_rx_ts;
-    uint32_t _report_tx_ts;
-    uint32_t _report_rx_ts;
+    uint64_t _poll_tx_ts;
+    uint64_t _poll_rx_ts;
+    uint64_t _resp_tx_ts;
+    uint64_t _resp_rx_ts;
+    uint64_t _final_tx_ts;
+    uint64_t _final_rx_ts;
+    uint64_t _report_tx_ts;
+    uint64_t _report_rx_ts;
 };
 
 /// Class representing a list of Beluga neighbors

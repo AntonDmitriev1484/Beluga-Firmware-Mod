@@ -90,14 +90,14 @@ void set_hertz_to_ppm_multiplier(uint8_t channel);
 // int ds_init_run(uint16_t id, double *distance, dwt_rxdiag_t* diag, uint32_t *logic_clock);
 
 typedef struct {
-    uint32_t poll_tx_ts;
-    uint32_t poll_rx_ts;
-    uint32_t resp_tx_ts;
-    uint32_t resp_rx_ts;
-    uint32_t final_tx_ts;
-    uint32_t final_rx_ts;
-    uint32_t report_tx_ts;
-    uint32_t report_rx_ts;
+    uint64_t poll_tx_ts;
+    uint64_t poll_rx_ts;
+    uint64_t resp_tx_ts;
+    uint64_t resp_rx_ts;
+    uint64_t final_tx_ts;
+    uint64_t final_rx_ts;
+    uint64_t report_tx_ts;
+    uint64_t report_rx_ts;
 } ds_twr_timestamps_t;
 
 int ds_init_run(uint16_t id, double *distance, 

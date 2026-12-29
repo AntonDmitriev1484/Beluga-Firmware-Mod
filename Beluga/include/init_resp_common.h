@@ -88,6 +88,11 @@
 #define TIMESTAMP_OVERHEAD 4
 
 /**
+ * The number of bytes needed for a full 40-bit DW1000 timestamp
+ */
+#define TIMESTAMP_40_OVERHEAD 5
+
+/**
  * Checks if UWB is active and forces the calling function to return -EBUSY if
  * UWB is active.
  */
@@ -166,9 +171,30 @@
      TIMESTAMP_OVERHEAD)
 
 /**
+ * @brief Payload layout of the report message
+ *
+ * The payload follows the logic clock (exchange ID). It consists of the 4 byte
+ * time of flight and the responder's timestamps, which are full 40-bit values.
+ *
+ * @{
+ */
+#define REPORT_MSG_TOF_DTU_IDX    DW_BASE_PAYLOAD_OFFSET
+#define REPORT_MSG_POLL_RX_TS_IDX (REPORT_MSG_TOF_DTU_IDX + TIMESTAMP_OVERHEAD)
+#define REPORT_MSG_RESP_TX_TS_IDX                                              \
+    (REPORT_MSG_POLL_RX_TS_IDX + TIMESTAMP_40_OVERHEAD)
+#define REPORT_MSG_FINAL_RX_TS_IDX                                             \
+    (REPORT_MSG_RESP_TX_TS_IDX + TIMESTAMP_40_OVERHEAD)
+#define REPORT_MSG_REPORT_TX_TS_IDX                                            \
+    (REPORT_MSG_FINAL_RX_TS_IDX + TIMESTAMP_40_OVERHEAD)
+/**
+ * @}
+ */
+
+/**
  * The report message length
  */
-#define REPORT_MSG_LEN (DW_FRAME_OVERHEAD + (5 * TIMESTAMP_OVERHEAD))
+#define REPORT_MSG_LEN                                                         \
+    (REPORT_MSG_REPORT_TX_TS_IDX + TIMESTAMP_40_OVERHEAD + CRC_OVERHEAD)
 
 /**
  * Index of the polling message receive timestamp
@@ -316,6 +342,35 @@ static inline void msg_get_ts(const uint8_t *ts_field, uint32_t *ts) {
 static inline void msg_set_ts(uint8 *ts_field, const uint64_t ts) {
     int i;
     for (i = 0; i < TIMESTAMP_OVERHEAD; i++) {
+        ts_field[i] = (ts >> (i * 8)) & 0xFF;
+    }
+}
+
+/**
+ * @brief Read a full 40-bit timestamp from a message. The least significant
+ * byte is at the lower address.
+ *
+ * @param[in] ts_field Pointer to the first byte of the timestamp field
+ * @param[out] ts The timestamp read from ts_field
+ */
+static inline void msg_get_ts40(const uint8_t *ts_field, uint64_t *ts) {
+    int i;
+    *ts = 0;
+    for (i = 0; i < TIMESTAMP_40_OVERHEAD; i++) {
+        *ts |= (uint64_t)ts_field[i] << (i * 8);
+    }
+}
+
+/**
+ * @brief Write a full 40-bit timestamp to a message. The least significant byte
+ * is at the lower address.
+ *
+ * @param[out] ts_field Pointer to the first byte of the timestamp field
+ * @param[in] ts The timestamp to write
+ */
+static inline void msg_set_ts40(uint8 *ts_field, const uint64_t ts) {
+    int i;
+    for (i = 0; i < TIMESTAMP_40_OVERHEAD; i++) {
         ts_field[i] = (ts >> (i * 8)) & 0xFF;
     }
 }

@@ -111,14 +111,14 @@ struct node_json_struct {
     int32_t firstPath;
 
     // --- DS-TWR timestamps (flattened) ---
-    int32_t poll_tx_ts;
-    int32_t poll_rx_ts;
-    int32_t resp_tx_ts;
-    int32_t resp_rx_ts;
-    int32_t final_tx_ts;
-    int32_t final_rx_ts;
-    int32_t report_tx_ts;
-    int32_t report_rx_ts;
+    int64_t poll_tx_ts;
+    int64_t poll_rx_ts;
+    int64_t resp_tx_ts;
+    int64_t resp_rx_ts;
+    int64_t final_tx_ts;
+    int64_t final_rx_ts;
+    int64_t report_tx_ts;
+    int64_t report_rx_ts;
 };
 
 /**
@@ -159,14 +159,14 @@ struct node_json_struct {
         (json_node).maxGrowthCIR   = (int32_t)(node).maxGrowthCIR;             \
         (json_node).rxPreamCount   = (int32_t)(node).rxPreamCount;             \
         (json_node).firstPath      = (int32_t)(node).firstPath;                \
-        (json_node).poll_tx_ts   = (int32_t)(node).poll_tx_ts;                          \
-        (json_node).poll_rx_ts   = (int32_t)(node).poll_rx_ts;                          \
-        (json_node).resp_tx_ts   = (int32_t)(node).resp_tx_ts;                          \
-        (json_node).resp_rx_ts   = (int32_t)(node).resp_rx_ts;                          \
-        (json_node).final_tx_ts  = (int32_t)(node).final_tx_ts;                         \
-        (json_node).final_rx_ts  = (int32_t)(node).final_rx_ts;                         \
-        (json_node).report_tx_ts = (int32_t)(node).report_tx_ts;                        \
-        (json_node).report_rx_ts = (int32_t)(node).report_rx_ts;                        \
+        (json_node).poll_tx_ts   = (int64_t)(node).poll_tx_ts;                          \
+        (json_node).poll_rx_ts   = (int64_t)(node).poll_rx_ts;                          \
+        (json_node).resp_tx_ts   = (int64_t)(node).resp_tx_ts;                          \
+        (json_node).resp_rx_ts   = (int64_t)(node).resp_rx_ts;                          \
+        (json_node).final_tx_ts  = (int64_t)(node).final_tx_ts;                         \
+        (json_node).final_rx_ts  = (int64_t)(node).final_rx_ts;                         \
+        (json_node).report_tx_ts = (int64_t)(node).report_tx_ts;                        \
+        (json_node).report_rx_ts = (int64_t)(node).report_rx_ts;                        \
     } while (0)
 /**
  * JSON struct for the neighbor list. Supports up to the maximum
@@ -207,14 +207,14 @@ static const struct json_obj_descr neighbor_json[] = {
     JSON_OBJ_DESCR_PRIM(struct node_json_struct, maxGrowthCIR, JSON_TOK_NUMBER),
     JSON_OBJ_DESCR_PRIM(struct node_json_struct, rxPreamCount, JSON_TOK_NUMBER),
     JSON_OBJ_DESCR_PRIM(struct node_json_struct, firstPath, JSON_TOK_NUMBER),
-    JSON_OBJ_DESCR_PRIM(struct node_json_struct, poll_tx_ts, JSON_TOK_NUMBER),
-    JSON_OBJ_DESCR_PRIM(struct node_json_struct, poll_rx_ts, JSON_TOK_NUMBER),
-    JSON_OBJ_DESCR_PRIM(struct node_json_struct, resp_tx_ts, JSON_TOK_NUMBER),
-    JSON_OBJ_DESCR_PRIM(struct node_json_struct, resp_rx_ts, JSON_TOK_NUMBER),
-    JSON_OBJ_DESCR_PRIM(struct node_json_struct, final_tx_ts, JSON_TOK_NUMBER),
-    JSON_OBJ_DESCR_PRIM(struct node_json_struct, final_rx_ts, JSON_TOK_NUMBER),
-    JSON_OBJ_DESCR_PRIM(struct node_json_struct, report_tx_ts, JSON_TOK_NUMBER),
-    JSON_OBJ_DESCR_PRIM(struct node_json_struct, report_rx_ts, JSON_TOK_NUMBER),
+    JSON_OBJ_DESCR_PRIM(struct node_json_struct, poll_tx_ts, JSON_TOK_INT64),
+    JSON_OBJ_DESCR_PRIM(struct node_json_struct, poll_rx_ts, JSON_TOK_INT64),
+    JSON_OBJ_DESCR_PRIM(struct node_json_struct, resp_tx_ts, JSON_TOK_INT64),
+    JSON_OBJ_DESCR_PRIM(struct node_json_struct, resp_rx_ts, JSON_TOK_INT64),
+    JSON_OBJ_DESCR_PRIM(struct node_json_struct, final_tx_ts, JSON_TOK_INT64),
+    JSON_OBJ_DESCR_PRIM(struct node_json_struct, final_rx_ts, JSON_TOK_INT64),
+    JSON_OBJ_DESCR_PRIM(struct node_json_struct, report_tx_ts, JSON_TOK_INT64),
+    JSON_OBJ_DESCR_PRIM(struct node_json_struct, report_rx_ts, JSON_TOK_INT64),
 };
 
 

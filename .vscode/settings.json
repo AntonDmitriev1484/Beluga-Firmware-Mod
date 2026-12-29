@@ -4,5 +4,6 @@
     ],
     "files.associations": {
         "chrono": "cpp"
-    }
+    },
+    "cmake.sourceDirectory": "/home/antond2/Desktop/Research/Beluga-Firmware-Mod/Beluga"
 }

@@ -618,10 +618,10 @@ int set_format(const struct comms *comms, enum comms_out_format_mode mode) {
     ",\"maxNoise\":%" PRIu16 ",\"firstPathAmp1\":%" PRIu16 ",\"firstPathAmp2\":%" PRIu16 ",\"firstPathAmp3\":%" PRIu16 \
     ",\"stdNoise\":%" PRIu16 ",\"maxGrowthCIR\":%" PRIu16 ",\"rxPreamCount\":%" PRIu16 ",\"firstPath\":%" PRIu16 \
     ",\"EXCHANGE\":%" PRIu32                                                        \
-    ",\"poll_tx_ts\":%" PRIu32 ",\"poll_rx_ts\":%" PRIu32                           \
-    ",\"resp_tx_ts\":%" PRIu32 ",\"resp_rx_ts\":%" PRIu32                           \
-    ",\"final_tx_ts\":%" PRIu32 ",\"final_rx_ts\":%" PRIu32                         \
-    ",\"report_tx_ts\":%" PRIu32 ",\"report_rx_ts\":%" PRIu32 "}\r\n"               
+    ",\"poll_tx_ts\":%" PRIu64 ",\"poll_rx_ts\":%" PRIu64                           \
+    ",\"resp_tx_ts\":%" PRIu64 ",\"resp_rx_ts\":%" PRIu64                           \
+    ",\"final_tx_ts\":%" PRIu64 ",\"final_rx_ts\":%" PRIu64                         \
+    ",\"report_tx_ts\":%" PRIu64 ",\"report_rx_ts\":%" PRIu64 "}\r\n"               
 
 #define FMT_PARAMS_DIAG(_i)                                                         \
     list[(_i)].UUID,                                                               \

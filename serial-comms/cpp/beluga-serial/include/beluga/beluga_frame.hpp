@@ -11,6 +11,7 @@
 #ifndef BELUGA_FRAME_BELUGA_FRAME_HPP
 #define BELUGA_FRAME_BELUGA_FRAME_HPP
 
+#include <cstdint>
 #include <exception>
 #include <string>
 #include <utility>
@@ -105,14 +106,14 @@ class BelugaFrame {
         uint16_t rxPreamCount;
         uint16_t firstPath;    
 
-        int32_t poll_tx_ts;
-      int32_t poll_rx_ts;
-      int32_t resp_tx_ts;
-      int32_t resp_rx_ts;
-      int32_t final_tx_ts;
-      int32_t final_rx_ts;
-      int32_t report_tx_ts;
-      int32_t report_rx_ts;        
+        uint64_t poll_tx_ts;
+        uint64_t poll_rx_ts;
+        uint64_t resp_tx_ts;
+        uint64_t resp_rx_ts;
+        uint64_t final_tx_ts;
+        uint64_t final_rx_ts;
+        uint64_t report_tx_ts;
+        uint64_t report_rx_ts;
     };
 
     /// Structure for decoded frame data

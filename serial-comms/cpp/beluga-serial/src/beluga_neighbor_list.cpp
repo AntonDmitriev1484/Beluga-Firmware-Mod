@@ -55,14 +55,14 @@ uint16_t BelugaNeighbor::firstPath() const noexcept { return _firstPath; }
 
 // -------------------- DS-TWR timestamp getters --------------------
 
-uint32_t BelugaNeighbor::poll_tx_ts() const noexcept { return _poll_tx_ts; }
-uint32_t BelugaNeighbor::poll_rx_ts() const noexcept { return _poll_rx_ts; }
-uint32_t BelugaNeighbor::resp_tx_ts() const noexcept { return _resp_tx_ts; }
-uint32_t BelugaNeighbor::resp_rx_ts() const noexcept { return _resp_rx_ts; }
-uint32_t BelugaNeighbor::final_tx_ts() const noexcept { return _final_tx_ts; }
-uint32_t BelugaNeighbor::final_rx_ts() const noexcept { return _final_rx_ts; }
-uint32_t BelugaNeighbor::report_tx_ts() const noexcept { return _report_tx_ts; }
-uint32_t BelugaNeighbor::report_rx_ts() const noexcept { return _report_rx_ts; }
+uint64_t BelugaNeighbor::poll_tx_ts() const noexcept { return _poll_tx_ts; }
+uint64_t BelugaNeighbor::poll_rx_ts() const noexcept { return _poll_rx_ts; }
+uint64_t BelugaNeighbor::resp_tx_ts() const noexcept { return _resp_tx_ts; }
+uint64_t BelugaNeighbor::resp_rx_ts() const noexcept { return _resp_rx_ts; }
+uint64_t BelugaNeighbor::final_tx_ts() const noexcept { return _final_tx_ts; }
+uint64_t BelugaNeighbor::final_rx_ts() const noexcept { return _final_rx_ts; }
+uint64_t BelugaNeighbor::report_tx_ts() const noexcept { return _report_tx_ts; }
+uint64_t BelugaNeighbor::report_rx_ts() const noexcept { return _report_rx_ts; }
 
 
 // -------------------- Mutators --------------------
@@ -90,14 +90,14 @@ void BelugaNeighbor::update(const BelugaFrame::NeighborUpdate &neighbor) {
     _firstPath = neighbor.firstPath;
 
     // ---------------- DS-TWR timestamps ----------------
-    _poll_tx_ts   = (uint32_t)neighbor.poll_tx_ts;
-    _poll_rx_ts   = (uint32_t)neighbor.poll_rx_ts;
-    _resp_tx_ts   = (uint32_t)neighbor.resp_tx_ts;
-    _resp_rx_ts   = (uint32_t)neighbor.resp_rx_ts;
-    _final_tx_ts  = (uint32_t)neighbor.final_tx_ts;
-    _final_rx_ts  = (uint32_t)neighbor.final_rx_ts;
-    _report_tx_ts = (uint32_t)neighbor.report_tx_ts;
-    _report_rx_ts = (uint32_t)neighbor.report_rx_ts;
+    _poll_tx_ts   = neighbor.poll_tx_ts;
+    _poll_rx_ts   = neighbor.poll_rx_ts;
+    _resp_tx_ts   = neighbor.resp_tx_ts;
+    _resp_rx_ts   = neighbor.resp_rx_ts;
+    _final_tx_ts  = neighbor.final_tx_ts;
+    _final_rx_ts  = neighbor.final_rx_ts;
+    _report_tx_ts = neighbor.report_tx_ts;
+    _report_rx_ts = neighbor.report_rx_ts;
 
     _updated = true;
 }

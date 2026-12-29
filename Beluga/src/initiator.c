@@ -77,17 +77,13 @@ static uint8 rx_report_msg[REPORT_MSG_LEN] = {
     0, 0xCA, 0xDE,
      'V', 'E', 'W', 'A', 
      0xE3, 
+     0, 0, 0, 0, //exchange ID
      0, 0, 0, 0, //tof_dtu
-     0, 0, 0, 0, //poll_rx_ts
-     0, 0, 0, 0, //resp_tx_ts
-     0, 0, 0, 0, //final_rx_ts
-     0, 0, 0, 0, //report_tx_ts
+     0, 0, 0, 0, 0, //poll_rx_ts
+     0, 0, 0, 0, 0, //resp_tx_ts
+     0, 0, 0, 0, 0, //final_rx_ts
+     0, 0, 0, 0, 0, //report_tx_ts
      0, 0}; //crc
-#define REPORT_MSG_TOF_DTU_IDX 10
-#define REPORT_MSG_POLL_RX_TS_IDX 14
-#define REPORT_MSG_RESP_TX_TS_IDX 18
-#define REPORT_MSG_FINAL_RX_TS_IDX 22
-#define REPORT_MSG_REPORT_TX_TS_IDX 26
 
 
 /**
@@ -340,8 +336,8 @@ static int send_final(ds_twr_timestamps_t* ts) {
     poll_tx_ts = get_tx_timestamp_u64();
     resp_rx_ts = get_rx_timestamp_u64();
 
-    ts->poll_tx_ts = (uint32_t)poll_tx_ts;
-    ts->resp_rx_ts = (uint32_t)resp_rx_ts;
+    ts->poll_tx_ts = poll_tx_ts;
+    ts->resp_rx_ts = resp_rx_ts;
 
     resp_tx_time =
         (resp_rx_ts + (POLL_RX_TO_RESP_TX_DLY_UUS * UUS_TO_DWT_TIME)) >> 8;
@@ -366,7 +362,7 @@ static int send_final(ds_twr_timestamps_t* ts) {
     UWB_WAIT(dwt_read32bitreg(SYS_STATUS_ID) & SYS_STATUS_TXFRS);
     dwt_write32bitreg(SYS_STATUS_ID, SYS_STATUS_TXFRS);
 
-    ts->final_tx_ts = (uint32_t)get_tx_timestamp_u64();
+    ts->final_tx_ts = get_tx_timestamp_u64();
 
     return 0;
 }
@@ -402,28 +398,29 @@ static int rx_report(double *distance,
     dwt_write32bitreg(SYS_STATUS_ID, SYS_STATUS_RXFCG);
 
     frame_len = dwt_read32bitreg(RX_FINFO_ID) & RX_FINFO_RXFL_MASK_1023;
-    if (frame_len <= RX_BUFFER_LEN) {
-        dwt_readrxdata(rx_buffer, frame_len, 0);
+    if (frame_len > sizeof(rx_buffer)) {
+        // Not a frame for this exchange, and it would overflow rx_buffer
+        return -EBADMSG;
     }
+    dwt_readrxdata(rx_buffer, frame_len, 0);
 
     rx_buffer[SEQ_CNT_OFFSET] = 0;
 
-    // This can cause problems
-    if (!(memcmp(rx_buffer, rx_report_msg, DW_BASE_LEN-4) == 0)) {
+    if (!(memcmp(rx_buffer, rx_report_msg, DW_BASE_LEN) == 0)) {
         return -EBADMSG;
     }
 
     msg_get_ts(&rx_buffer[REPORT_MSG_TOF_DTU_IDX], &msg_tof_dtu);
-    msg_get_ts(&rx_buffer[REPORT_MSG_POLL_RX_TS_IDX], &(ts->poll_rx_ts));
-    msg_get_ts(&rx_buffer[REPORT_MSG_RESP_TX_TS_IDX], &(ts->resp_tx_ts));
-    msg_get_ts(&rx_buffer[REPORT_MSG_FINAL_RX_TS_IDX], &(ts->final_rx_ts));
-    msg_get_ts(&rx_buffer[REPORT_MSG_REPORT_TX_TS_IDX], &(ts->report_tx_ts));
+    msg_get_ts40(&rx_buffer[REPORT_MSG_POLL_RX_TS_IDX], &(ts->poll_rx_ts));
+    msg_get_ts40(&rx_buffer[REPORT_MSG_RESP_TX_TS_IDX], &(ts->resp_tx_ts));
+    msg_get_ts40(&rx_buffer[REPORT_MSG_FINAL_RX_TS_IDX], &(ts->final_rx_ts));
+    msg_get_ts40(&rx_buffer[REPORT_MSG_REPORT_TX_TS_IDX], &(ts->report_tx_ts));
 
     tof = msg_tof_dtu * DWT_TIME_UNITS;
     *distance = tof * SPEED_OF_LIGHT;
     dwt_readdiagnostics(diag);
 
-    ts->report_rx_ts = (uint32_t)get_rx_timestamp_u64();
+    ts->report_rx_ts = get_rx_timestamp_u64();
 
     return 0;
 }

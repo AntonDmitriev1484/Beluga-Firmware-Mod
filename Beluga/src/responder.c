@@ -67,17 +67,13 @@ static uint8 tx_report_msg[REPORT_MSG_LEN] = {
     0, 0xCA, 0xDE,
      'V', 'E', 'W', 'A', 
      0xE3, 
-     0, 0, 0, 0, //tof_dtu 
-     0, 0, 0, 0, //poll_rx_ts
-     0, 0, 0, 0, //resp_tx_ts
-     0, 0, 0, 0, //final_rx_ts
-     0, 0, 0, 0, //report_tx_ts
+     0, 0, 0, 0, //exchange ID
+     0, 0, 0, 0, //tof_dtu
+     0, 0, 0, 0, 0, //poll_rx_ts
+     0, 0, 0, 0, 0, //resp_tx_ts
+     0, 0, 0, 0, 0, //final_rx_ts
+     0, 0, 0, 0, 0, //report_tx_ts
      0, 0}; //crc
-#define REPORT_MSG_TOF_DTU_IDX 10
-#define REPORT_MSG_POLL_RX_TS_IDX 14
-#define REPORT_MSG_RESP_TX_TS_IDX 18
-#define REPORT_MSG_FINAL_RX_TS_IDX 22
-#define REPORT_MSG_REPORT_TX_TS_IDX 26
 
 /**
  * @}
@@ -180,9 +176,11 @@ static int wait_poll_message(uint16_t *src_id, uint32_t *logic_clk) {
     dwt_write32bitreg(SYS_STATUS_ID, SYS_STATUS_RXFCG);
 
     frame_len = dwt_read32bitreg(RX_FINFO_ID) & RX_FINFO_RXFL_MASK_1023;
-    if (frame_len <= RX_BUFFER_LEN) {
-        dwt_readrxdata(rx_buffer, frame_len, 0);
+    if (frame_len > sizeof(rx_buffer)) {
+        // Not a frame for this exchange, and it would overflow rx_buffer
+        return -EBADMSG;
     }
+    dwt_readrxdata(rx_buffer, frame_len, 0);
 
     rx_buffer[SEQ_CNT_OFFSET] = 0;
     *src_id = get_src_id(rx_buffer);
@@ -270,9 +268,11 @@ static int wait_final(uint64 *tof_dtu, const uint64_t *poll_rx_ts) {
     dwt_write32bitreg(SYS_STATUS_ID, SYS_STATUS_RXFCG);
 
     frame_len = dwt_read32bitreg(RX_FINFO_ID) & RX_FINFO_RXFL_MASK_1023;
-    if (frame_len <= RX_BUFFER_LEN) {
-        dwt_readrxdata(rx_buffer, frame_len, 0);
+    if (frame_len > sizeof(rx_buffer)) {
+        // Not a frame for this exchange, and it would overflow rx_buffer
+        return -EBADMSG;
     }
+    dwt_readrxdata(rx_buffer, frame_len, 0);
 
     rx_buffer[SEQ_CNT_OFFSET] = 0;
 
@@ -317,19 +317,18 @@ static int send_report(uint64 tof_dtu, uint64_t * poll_rx_ts_) {
     int ret;
     // TODO: Modify this to send all responder side timestamps!!!
 
-    uint32_t final_rx_ts, resp_tx_ts, poll_rx_ts;
+    uint64_t final_rx_ts, resp_tx_ts, poll_rx_ts;
 
-    resp_tx_ts = (uint32_t)get_tx_timestamp_u64();
-    poll_rx_ts = (uint32_t)*poll_rx_ts_;
-    final_rx_ts = (uint32_t)get_rx_timestamp_u64();
+    resp_tx_ts = get_tx_timestamp_u64();
+    poll_rx_ts = *poll_rx_ts_;
+    final_rx_ts = get_rx_timestamp_u64();
     // final_tx_ts = TBD;
 
-    // Why is this messing up? tof_dtu?
     msg_set_ts(&tx_report_msg[REPORT_MSG_TOF_DTU_IDX], tof_dtu);
-    msg_set_ts(&tx_report_msg[REPORT_MSG_POLL_RX_TS_IDX], poll_rx_ts);
-    msg_set_ts(&tx_report_msg[REPORT_MSG_RESP_TX_TS_IDX], resp_tx_ts);
-    msg_set_ts(&tx_report_msg[REPORT_MSG_FINAL_RX_TS_IDX], final_rx_ts);
-    msg_set_ts(&tx_report_msg[REPORT_MSG_REPORT_TX_TS_IDX], 0);
+    msg_set_ts40(&tx_report_msg[REPORT_MSG_POLL_RX_TS_IDX], poll_rx_ts);
+    msg_set_ts40(&tx_report_msg[REPORT_MSG_RESP_TX_TS_IDX], resp_tx_ts);
+    msg_set_ts40(&tx_report_msg[REPORT_MSG_FINAL_RX_TS_IDX], final_rx_ts);
+    msg_set_ts40(&tx_report_msg[REPORT_MSG_REPORT_TX_TS_IDX], 0);
 
     dwt_writetxdata(sizeof(tx_report_msg), tx_report_msg, 0);
     dwt_writetxfctrl(sizeof(tx_report_msg), 0, 1);
