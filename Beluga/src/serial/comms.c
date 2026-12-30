@@ -564,9 +564,8 @@ int set_format(const struct comms *comms, enum comms_out_format_mode mode) {
  * The format string for ascii mode
  */
 #define ASCII_FMT_STR "%" PRIu16 ",%" PRId8 ",%f,%" PRId64 ",%" PRIu32 "\r\n"
-#define ASCII_FMT_STR_DIAG "%" PRIu16 ",%" PRId8 ",%f,%" PRId64 ",%d,%d,%" PRId64 \
-",%f,%f,%f,%f,%f,%f,%f,%f,%" PRIu32 "\r\n"
-// TODO: Need to change this to not be floats also
+#define ASCII_FMT_STR_DIAG "%" PRIu16 ",%" PRId8 ",%f,%" PRId64 ",%" PRId64 \
+",%" PRIu32 "\r\n"
 
 /**
  * The format string for JSON mode
@@ -615,8 +614,6 @@ int set_format(const struct comms *comms, enum comms_out_format_mode mode) {
 #define JSON_FMT_STR_DIAG                                                           \
     "{\"ID\":%" PRIu16 ",\"RSSI\":%" PRId8 ",\"RANGE\":%f,\"TIMESTAMP\":%" PRId64   \
     ",\"ble_time_stamp\":%" PRId64                                                  \
-    ",\"maxNoise\":%" PRIu16 ",\"firstPathAmp1\":%" PRIu16 ",\"firstPathAmp2\":%" PRIu16 ",\"firstPathAmp3\":%" PRIu16 \
-    ",\"stdNoise\":%" PRIu16 ",\"maxGrowthCIR\":%" PRIu16 ",\"rxPreamCount\":%" PRIu16 ",\"firstPath\":%" PRIu16 \
     ",\"EXCHANGE\":%" PRIu32                                                        \
     ",\"poll_tx_ts\":%" PRIu64 ",\"poll_rx_ts\":%" PRIu64                           \
     ",\"resp_tx_ts\":%" PRIu64 ",\"resp_rx_ts\":%" PRIu64                           \
@@ -629,14 +626,6 @@ int set_format(const struct comms *comms, enum comms_out_format_mode mode) {
     (double)list[(_i)].range,                                                      \
     list[(_i)].time_stamp,                                                         \
     list[(_i)].ble_time_stamp,                                                     \
-    list[(_i)].maxNoise,                                                           \
-    list[(_i)].firstPathAmp1,                                                      \
-    list[(_i)].firstPathAmp2,                                                      \
-    list[(_i)].firstPathAmp3,                                                      \
-    list[(_i)].stdNoise,                                                           \
-    list[(_i)].maxGrowthCIR,                                                       \
-    list[(_i)].rxPreamCount,                                                       \
-    list[(_i)].firstPath,                                                          \
     list[(_i)].exchange_id,                                                        \
     list[(_i)].poll_tx_ts,                                                         \
     list[(_i)].poll_rx_ts,                                                         \

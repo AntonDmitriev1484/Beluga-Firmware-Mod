@@ -22,10 +22,7 @@
         oss << "[";                                                            \
         for (const auto &range_ : (msg_).ranges) {                             \
             oss << "{" << range_.id << "," << range_.range << ","              \
-                << range_.exchange << "," << range_.timestamp.sec << "," << range_.maxnoise << "," \
-                << range_.firstpathamp1 << "," << range_.firstpathamp2 << "," << range_.firstpathamp3 << "," \
-                << range_.stdnoise << "," << range_.maxgrowthcir << "," << range_.rxpreamcount << "," \
-                << range_.firstpath << "},";     \
+                << range_.exchange << "," << range_.timestamp.sec << "},"; \
         }                                                                      \
         oss << "]";                                                            \
         RCLCPP_INFO(this->get_logger(), "%s", oss.str().c_str());              \
@@ -202,16 +199,6 @@ void Beluga::publish_ranges(
 
         // Here, convert from BelugaNeighbor internal type initialized from serial frames
         // to the ROS fields in BelugaRange.msg
-        
-        range.maxnoise = it.maxNoise(); // Modified
-        range.firstpathamp1 = it.firstPathAmp1();
-        range.firstpathamp2 = it.firstPathAmp2();
-        range.firstpathamp3 = it.firstPathAmp3();
-        range.stdnoise = it.stdNoise();
-        range.maxgrowthcir = it.maxGrowthCIR();
-        range.rxpreamcount = it.rxPreamCount();
-        range.firstpath = it.firstPath();
-
 
         range.poll_tx_ts   = it.poll_tx_ts();
         range.poll_rx_ts   = it.poll_rx_ts();

@@ -379,7 +379,6 @@ static int send_final(ds_twr_timestamps_t* ts) {
  * received did not match the expected message
  */
 static int rx_report(double *distance, 
-    dwt_rxdiag_t* diag,
     ds_twr_timestamps_t* ts) {
     uint32 status_reg, frame_len;
     uint32_t msg_tof_dtu;
@@ -418,7 +417,6 @@ static int rx_report(double *distance,
 
     tof = msg_tof_dtu * DWT_TIME_UNITS;
     *distance = tof * SPEED_OF_LIGHT;
-    dwt_readdiagnostics(diag);
 
     ts->report_rx_ts = get_rx_timestamp_u64();
 
@@ -444,7 +442,6 @@ static int rx_report(double *distance,
  * initiated.
  */
 int ds_init_run(uint16_t id, double *distance, 
-    dwt_rxdiag_t* diag, 
     uint32_t *logic_clock,
     ds_twr_timestamps_t* ts) {
 
@@ -469,7 +466,7 @@ int ds_init_run(uint16_t id, double *distance,
         return err;
     }
 
-    if ((err = rx_report(distance, diag, ts)) < 0) {
+    if ((err = rx_report(distance, ts)) < 0) {
         return err;
     }
 

@@ -41,15 +41,6 @@ struct node {
     bool polling_flag;
     int64_t ble_time_stamp;
 
-    uint16_t maxNoise;
-    uint16_t firstPathAmp1;
-    uint16_t firstPathAmp2;
-    uint16_t firstPathAmp3;
-    uint16_t stdNoise;
-    uint16_t maxGrowthCIR;
-    uint16_t rxPreamCount;
-    uint16_t firstPath;
-
         // --- DS-TWR timestamps ---
     uint64_t poll_tx_ts;
     uint64_t poll_rx_ts;

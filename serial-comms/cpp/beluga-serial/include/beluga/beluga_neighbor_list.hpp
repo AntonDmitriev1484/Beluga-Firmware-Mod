@@ -52,16 +52,6 @@ class BelugaNeighbor {
     [[nodiscard]] int64_t time() const noexcept;
     [[nodiscard]] uint32_t exchange() const noexcept;
 
-    // ---------------- Diagnostic getters ----------------
-    [[nodiscard]] uint16_t maxNoise() const noexcept;
-    [[nodiscard]] uint16_t firstPathAmp1() const noexcept;
-    [[nodiscard]] uint16_t firstPathAmp2() const noexcept;
-    [[nodiscard]] uint16_t firstPathAmp3() const noexcept;
-    [[nodiscard]] uint16_t stdNoise() const noexcept;
-    [[nodiscard]] uint16_t maxGrowthCIR() const noexcept;
-    [[nodiscard]] uint16_t rxPreamCount() const noexcept;
-    [[nodiscard]] uint16_t firstPath() const noexcept;
-
     // ---------------- DS-TWR timestamp getters ----------------
     [[nodiscard]] uint64_t poll_tx_ts() const noexcept;
     [[nodiscard]] uint64_t poll_rx_ts() const noexcept;
@@ -84,16 +74,6 @@ class BelugaNeighbor {
     int64_t _time = 0;
     uint32_t _exchange = 0;
     bool _updated = false;
-
-    // ---------------- Diagnostic fields ----------------
-    uint16_t _maxNoise;
-    uint16_t _firstPathAmp1;
-    uint16_t _firstPathAmp2;
-    uint16_t _firstPathAmp3;
-    uint16_t _stdNoise;
-    uint16_t _maxGrowthCIR;
-    uint16_t _rxPreamCount;
-    uint16_t _firstPath;
 
     // ---------------- DS-TWR timestamps ----------------
     uint64_t _poll_tx_ts;

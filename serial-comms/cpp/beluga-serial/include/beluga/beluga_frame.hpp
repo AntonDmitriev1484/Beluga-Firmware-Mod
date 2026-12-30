@@ -97,15 +97,6 @@ class BelugaFrame {
         uint32_t EXCHANGE; ///< The exchange ID of the last ranging exchange
                            ///< with the neighbor
 
-        uint16_t maxNoise; /** Added diagnostic information */
-        uint16_t firstPathAmp1;
-        uint16_t firstPathAmp2;
-        uint16_t firstPathAmp3;
-        uint16_t stdNoise;
-        uint16_t maxGrowthCIR;
-        uint16_t rxPreamCount;
-        uint16_t firstPath;    
-
         uint64_t poll_tx_ts;
         uint64_t poll_rx_ts;
         uint64_t resp_tx_ts;

@@ -741,12 +741,11 @@ static void initiate_ranging(void) {
     if (!search_broken) {
         int err;
 
-        dwt_rxdiag_t diag;
         ds_twr_timestamps_t ts = {0};
         
 
         if (twr_mode) {
-            err = ds_init_run(seen_list[current_neighbor].UUID, &range, &diag,
+            err = ds_init_run(seen_list[current_neighbor].UUID, &range,
                               &exchange, &ts);
             LOG_INF("Double sided ranging returned %d", err);
         } else {
@@ -763,16 +762,6 @@ static void initiate_ranging(void) {
             seen_list[current_neighbor].update_flag = true;
             seen_list[current_neighbor].range = (float)range;
             seen_list[current_neighbor].time_stamp = k_uptime_get();
-
-            // Added diagnostic information to final range
-            seen_list[current_neighbor].maxNoise = diag.maxNoise;
-            seen_list[current_neighbor].firstPathAmp1 = diag.firstPathAmp1;
-            seen_list[current_neighbor].firstPathAmp2 = diag.firstPathAmp2;
-            seen_list[current_neighbor].firstPathAmp3 = diag.firstPathAmp3;
-            seen_list[current_neighbor].stdNoise = diag.stdNoise;
-            seen_list[current_neighbor].maxGrowthCIR = diag.maxGrowthCIR;
-            seen_list[current_neighbor].rxPreamCount = diag.rxPreamCount;
-            seen_list[current_neighbor].firstPath = diag.firstPath;
 
             seen_list[current_neighbor].poll_tx_ts  = ts.poll_tx_ts;
             seen_list[current_neighbor].poll_rx_ts  = ts.poll_rx_ts;

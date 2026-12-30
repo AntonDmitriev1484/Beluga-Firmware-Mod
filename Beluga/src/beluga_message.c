@@ -100,15 +100,6 @@ struct node_json_struct {
     char str_RANGE[32];              ///< String representation of the range
     struct json_obj_token RANGE;     ///< JSON token for the range
 
-    // --- Diagnostic info ---
-    int32_t maxNoise;
-    int32_t firstPathAmp1;
-    int32_t firstPathAmp2;
-    int32_t firstPathAmp3;
-    int32_t stdNoise;
-    int32_t maxGrowthCIR;
-    int32_t rxPreamCount;
-    int32_t firstPath;
 
     // --- DS-TWR timestamps (flattened) ---
     int64_t poll_tx_ts;
@@ -151,14 +142,6 @@ struct node_json_struct {
         (json_node).TIMESTAMP = (node).time_stamp;                             \
         COPY_FLOAT(json_node, RANGE, (node).range);                            \
         (json_node).EXCHANGE = (int32_t)(node).exchange_id;                    \
-        (json_node).maxNoise       = (int32_t)(node).maxNoise;                 \
-        (json_node).firstPathAmp1  = (int32_t)(node).firstPathAmp1;            \
-        (json_node).firstPathAmp2  = (int32_t)(node).firstPathAmp2;            \
-        (json_node).firstPathAmp3  = (int32_t)(node).firstPathAmp3;            \
-        (json_node).stdNoise       = (int32_t)(node).stdNoise;                 \
-        (json_node).maxGrowthCIR   = (int32_t)(node).maxGrowthCIR;             \
-        (json_node).rxPreamCount   = (int32_t)(node).rxPreamCount;             \
-        (json_node).firstPath      = (int32_t)(node).firstPath;                \
         (json_node).poll_tx_ts   = (int64_t)(node).poll_tx_ts;                          \
         (json_node).poll_rx_ts   = (int64_t)(node).poll_rx_ts;                          \
         (json_node).resp_tx_ts   = (int64_t)(node).resp_tx_ts;                          \
@@ -199,14 +182,6 @@ static const struct json_obj_descr neighbor_json[] = {
 #if defined(CONFIG_UWB_LOGIC_CLK)
     JSON_OBJ_DESCR_PRIM(struct node_json_struct, EXCHANGE, JSON_TOK_NUMBER),
 #endif
-    JSON_OBJ_DESCR_PRIM(struct node_json_struct, maxNoise, JSON_TOK_NUMBER),
-    JSON_OBJ_DESCR_PRIM(struct node_json_struct, firstPathAmp1, JSON_TOK_NUMBER),
-    JSON_OBJ_DESCR_PRIM(struct node_json_struct, firstPathAmp2, JSON_TOK_NUMBER),
-    JSON_OBJ_DESCR_PRIM(struct node_json_struct, firstPathAmp3, JSON_TOK_NUMBER),
-    JSON_OBJ_DESCR_PRIM(struct node_json_struct, stdNoise, JSON_TOK_NUMBER),
-    JSON_OBJ_DESCR_PRIM(struct node_json_struct, maxGrowthCIR, JSON_TOK_NUMBER),
-    JSON_OBJ_DESCR_PRIM(struct node_json_struct, rxPreamCount, JSON_TOK_NUMBER),
-    JSON_OBJ_DESCR_PRIM(struct node_json_struct, firstPath, JSON_TOK_NUMBER),
     JSON_OBJ_DESCR_PRIM(struct node_json_struct, poll_tx_ts, JSON_TOK_INT64),
     JSON_OBJ_DESCR_PRIM(struct node_json_struct, poll_rx_ts, JSON_TOK_INT64),
     JSON_OBJ_DESCR_PRIM(struct node_json_struct, resp_tx_ts, JSON_TOK_INT64),
